@@ -8,6 +8,8 @@ abstract final class SnoopCallSite {
     'package:async/',
     'package:flutter/',
     'package:flutter_test/',
+    // Home of ChangeNotifier from Flutter 3.50 on.
+    'package:listen/',
     'package:rxdart/',
     'package:snoop/',
     'package:snoop_bloc/',

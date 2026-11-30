@@ -52,6 +52,14 @@ packages/my_app/home/home_page.dart 42:11             [_tap]
     expect(SnoopCallSite.resolve(trace: trace), 'package:snoopy/main.dart:3');
   });
 
+  test('skips ChangeNotifier frames from package:listen', () {
+    final trace = StackTrace.fromString(
+      '#0      ChangeNotifier.notifyListeners (package:listen/src/listen.dart:443:7)\n'
+      '#1      Cart.add (package:my_app/cart.dart:12:5)',
+    );
+    expect(SnoopCallSite.resolve(trace: trace), 'package:my_app/cart.dart:12');
+  });
+
   test('returns null when only framework frames exist', () {
     final trace = StackTrace.fromString(
       '#0      State.build (package:flutter/src/widgets/framework.dart:82:24)',

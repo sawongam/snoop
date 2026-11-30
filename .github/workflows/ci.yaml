@@ -33,7 +33,12 @@ jobs:
       # The formatter's output changes between Dart versions; check it on one.
       - if: matrix.flutter == 'stable'
         run: dart run melos run format --no-select
-      - run: dart run melos run analyze --no-select
+      # Newer Flutter deprecates APIs the oldest supported Flutter still needs
+      # (e.g. material.dart in 3.47+), so only the oldest one fails on infos.
+      - if: matrix.flutter != 'stable'
+        run: dart run melos run analyze --no-select
+      - if: matrix.flutter == 'stable'
+        run: dart run melos run analyze-warnings --no-select
       - run: dart run melos run test --no-select
 
   downgrade:
@@ -48,7 +53,7 @@ jobs:
       - run: flutter pub downgrade
       # MultiBlocObserver ships with bloc 9.2, above the lowest version allowed.
       - run: rm packages/snoop_bloc/test/multi_observer_test.dart
-      - run: dart run melos run analyze --no-select
+      - run: dart run melos run analyze-warnings --no-select
       - run: dart run melos run test --no-select
 
   publish-dry-run:

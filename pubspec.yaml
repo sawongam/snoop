@@ -18,6 +18,8 @@ workspace:
   - apps/playground
 
 dev_dependencies:
+  # Lowest version that launches melos on Dart 3.14 (the downgrade job needs it).
+  cli_launcher: ^0.3.4+1
   melos: ^8.0.0
 
 melos:
@@ -26,6 +28,9 @@ melos:
     analyze:
       description: Analyze every package.
       exec: flutter analyze --no-pub .
+    analyze-warnings:
+      description: Analyze every package, failing only on warnings and errors.
+      exec: flutter analyze --no-pub --no-fatal-infos .
     test:
       description: Run the tests of every package that has them.
       exec: flutter test --no-pub
